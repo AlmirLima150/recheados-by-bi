@@ -370,6 +370,10 @@ def main():
     gravar_catalogo(itens)
     (DADOS / 'ultima-planilha.csv').write_text(texto, encoding='utf-8')
     print(f'\nAtualizei {CATALOGO_JS.relative_to(RAIZ)}.')
+    # nova versão nos links de CSS/JS: o catálogo novo chega aos celulares sem esperar o cache de 4 h
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    import versao
+    versao.carimbar()
     if novas:
         print('\nFotos novas. Confira antes de publicar (recorte bom, sem nomes de crianças):')
         for nome, dest in novas:

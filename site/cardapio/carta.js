@@ -1,7 +1,7 @@
 // Carta tipográfica: o cardápio inteiro como texto corrido, por categoria.
 // Nome em Bodoni, pontilhado até o preço (ou "pedir ↗", enquanto não há preço). Cada linha é um link do WhatsApp.
 // carta.html?fotos = mesma carta, com a foto recortada de cada produto ao lado do nome.
-import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo } from '../js/sabores.js';
+import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from '../js/sabores.js?v=20261201-0043';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fone = (() => {
@@ -10,7 +10,7 @@ const fone = (() => {
 })();
 
 const comFotos = new URLSearchParams(location.search).has('fotos');
-const srcFoto = (p) => (p.bolo ? `../img/bolos/recortes/${p.id}.webp` : `../img/doces/${p.id}.png`);
+const srcFoto = (p) => (p.bolo ? fotoBolo(p.id, '../') : fotoDoce(p.id, '../'));
 const foto = (p) => `<span class="item__foto" style="--fundo:${p.fundo};--tinta:${p.tinta}" aria-hidden="true">${
   p.foto ? `<img src="${srcFoto(p)}" alt="">` : `<i>${esc(p.nome.trim()[0])}</i>`}</span>`;
 

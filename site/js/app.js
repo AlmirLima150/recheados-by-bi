@@ -1,5 +1,6 @@
-import { SABORES, BOLOS, CONTATO, linkPedido, linkWhats, linkBolo } from './sabores.js';
-import { pecasDe } from './ingredientes.js';
+// ?v= nos imports: muda junto com o index.html (python ferramentas/versao.py) para furar o cache
+import { SABORES, BOLOS, CONTATO, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from './sabores.js?v=20261201-0043';
+import { pecasDe } from './ingredientes.js?v=20261201-0043';
 
 window.__recheadosOk = true; // avisa a rede de segurança do <head> que o app rodou
 
@@ -42,7 +43,7 @@ let video = null;
 const imagens = SABORES.map((s) => {
   const img = new Image();
   img.decoding = 'async';
-  img.src = `img/doces/${s.id}.png`;
+  img.src = fotoDoce(s.id);
   return img;
 });
 const precarregar = (s) => pecasDe(s.ingrediente).forEach((p) => { const i = new Image(); i.src = p.src; });
@@ -189,7 +190,7 @@ if (HERO_VIDEO && !calmo) {
 setTimeout(revelar, HARD_TIMEOUT_MS);
 
 // ---------- vitrine de bolos ----------
-const srcBolo = (b) => `img/bolos/recortes/${b.id}.webp`;
+const srcBolo = (b) => fotoBolo(b.id);
 const vitrine = $('.vitrine');
 BOLOS.forEach((b, i) => {
   const li = document.createElement('li');
@@ -374,7 +375,7 @@ function preencherProva(i) {
     const s = SABORES[(i + k) % SABORES.length];
     const li = document.createElement('li');
     li.style.setProperty('--c', s.brilho);
-    li.innerHTML = `<img src="img/doces/${s.id}.png" alt="" loading="lazy">`;
+    li.innerHTML = `<img src="${fotoDoce(s.id)}" alt="" loading="lazy">`;
     fila.append(li);
   }
 }

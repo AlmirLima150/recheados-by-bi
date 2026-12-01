@@ -1,6 +1,6 @@
 // Cardápio digital. Os produtos vêm da planilha (via ../js/catalogo.js, gerado pelo comando
 // python ferramentas/sincronizar_cardapio.py). Contatos e links ficam em ../js/sabores.js.
-import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo } from '../js/sabores.js';
+import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from '../js/sabores.js?v=20261201-0043';
 
 const el = (tag, attrs = {}, ...filhos) => {
   const n = document.createElement(tag);
@@ -33,7 +33,7 @@ doces.forEach(({ categoria, itens }) => {
   itens.forEach((p) => {
     lista.append(el('li', {},
       el('a', { class: 'item', href: linkPedido(p.rotulo), target: '_blank', rel: 'noopener', style: cores(p) },
-        foto(p, `../img/doces/${p.id}.png`, 'item__foto', n++ < 3),
+        foto(p, fotoDoce(p.id, '../'), 'item__foto', n++ < 3),
         el('span', { class: 'item__texto' },
           p.etiqueta && el('span', { class: 'item__tipo' }, p.etiqueta),
           el('span', { class: 'item__nome' }, p.nome),
@@ -57,7 +57,7 @@ if (bolos.length) {
   bolos.forEach((p) => {
     grade.append(el('li', {},
       el('a', { class: 'bolo', href: linkBolo(p.nome), target: '_blank', rel: 'noopener' },
-        foto(p, `../img/bolos/recortes/${p.id}.webp`, 'bolo__foto'),
+        foto(p, fotoBolo(p.id, '../'), 'bolo__foto'),
         el('span', { class: 'bolo__nome' }, p.nome),
         el('span', { class: 'bolo__tipo' }, [p.etiqueta, p.preco && `a partir de R$ ${p.preco}`].filter(Boolean).join(' · '))),
     ));

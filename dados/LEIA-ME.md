@@ -48,6 +48,11 @@ O comando faz isto:
 
 **Fotos do iPhone:** fotos em HEIC só funcionam com `pip install pillow-heif`. Sem ele, mande a foto em JPEG (por exemplo, compartilhando pelo WhatsApp e salvando de volta).
 
-**Ao hospedar o site:** sirva `/js/` e `/img/` com `Cache-Control: no-cache`. A foto nova mantém o mesmo nome de arquivo e o `catalogo.js` também; sem essa configuração, o navegador pode mostrar preço ou foto antigos depois de uma sincronização.
+**Depois de sincronizar, publique:** faça commit e push na `main`. O Coolify coloca o site no ar em até 2 minutos.
+
+**Cache (Cloudflare guarda CSS, JS e fotos por 4 h):**
+- O comando acima já resolve sozinho. Ele troca a versão (`?v=...`) dos links de CSS e JS, e as fotos passam a levar a data da planilha no endereço. Assim, quem abre o site recebe o catálogo e as fotos novas na hora.
+- Se você mudar CSS ou JS à mão, rode `python ferramentas/versao.py` antes do commit. Sem isso, a mudança pode levar até 4 horas para aparecer.
+- `python ferramentas/versao.py --checar` mostra os links de CSS ou JS que ficaram sem `?v=`.
 
 **Requisito:** a planilha e a pasta *Fotos* precisam estar compartilhadas como "Qualquer pessoa com o link: leitor". Sem isso, o comando não consegue baixar os dados.

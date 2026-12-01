@@ -20,7 +20,14 @@ export function linkPedido(sabor) {
 // Para mudar sabor, preço, foto ou categoria: edite a planilha e rode
 //   python ferramentas/sincronizar_cardapio.py
 // Ajustes finos por produto (cores, pasta de ingredientes, texto da mensagem) ficam em dados/ajustes.json.
-import { PRODUTOS } from './catalogo.js';
+import { PRODUTOS, ATUALIZADO } from './catalogo.js?v=20261201-0043';
+
+// Fotos com a data da última sincronização no endereço: quando a planilha troca uma foto,
+// o endereço muda e o cache do Cloudflare (4 h) não segura a foto antiga.
+// `base` é o caminho até a pasta site/ ('' no site, '../' no cardápio).
+const vFoto = `?v=${encodeURIComponent(ATUALIZADO)}`;
+export const fotoDoce = (id, base = '') => `${base}img/doces/${id}.png${vFoto}`;
+export const fotoBolo = (id, base = '') => `${base}img/bolos/recortes/${id}.webp${vFoto}`;
 
 // Carrossel de "universos" do site: docinhos marcados como destaque, com foto.
 // fundo: tom claro do universo · brilho: luz atrás do copo · tinta: nome gigante e detalhes
