@@ -1,0 +1,6 @@
+{
+  "_leia": "Copie para dados/config.json e preencha. A planilha e a pasta Fotos precisam estar como 'Qualquer pessoa com o link: leitor'. O config.json real não vai para o GitHub.",
+  "planilha_id": "ID_DA_PLANILHA_DO_GOOGLE",
+  "aba_gid": "",
+  "pasta_fotos": "https://drive.google.com/drive/folders/ID_DA_PASTA_FOTOS"
+}

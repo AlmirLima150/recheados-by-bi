@@ -1,0 +1,91 @@
+/* Carta tipográfica: proporção A4 (1080 x 1527). Topo e rodapé em largura total; os produtos
+   correm em 2 colunas, de página em página. */
+
+@page { size: 1080px 1527px; margin: 0; background: #ffe8fa; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--cor-fundo); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--fonte-texto); color: var(--cor-texto); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, ul { margin: 0; padding: 0; }
+@media screen { html { background: #ccc; } .carta { width: 1080px; margin: 40px auto; background: var(--cor-fundo); } }
+
+/* a margem de cada página: o padding se repete em cada pedaço da página */
+.carta { padding: 90px 90px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* ---------- topo ---------- */
+.topo { text-align: center; display: grid; justify-items: center; }
+.logo {
+  display: block; width: 240px; aspect-ratio: 340 / 133; background: var(--cor-marca);
+  -webkit-mask: url(../img/logo-mascara.png) center / contain no-repeat;
+          mask: url(../img/logo-mascara.png) center / contain no-repeat;
+}
+.topo__titulo {
+  margin-top: 30px; font-family: var(--fonte-display); font-style: italic; font-weight: 500;
+  font-size: 136px; line-height: .9; letter-spacing: -.025em;
+}
+.topo__sub { margin-top: 22px; font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cor-marca-texto); }
+.topo .filete { margin-top: 40px; }
+
+/* as camadas do copo, deitadas: uma faixa fina por sabor */
+.filete { display: flex; width: 100%; height: 12px; border-radius: 6px; overflow: hidden; }
+.filete i { flex: 1; background: var(--c); }
+
+/* ---------- produtos em 2 colunas ---------- */
+.colunas { margin-top: 48px; columns: 2; column-gap: 72px; column-rule: 1.5px solid var(--cor-borda); }
+.secao { break-inside: auto; margin-bottom: 44px; }
+.secao__titulo {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 24px;
+  font-size: 20px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--cor-marca-texto);
+  break-after: avoid; page-break-after: avoid;
+}
+.secao__titulo::after { content: ""; flex: 1; height: 1.5px; background: var(--cor-borda-forte); }
+.secao__titulo span { flex: none; max-width: 85%; }
+.itens { list-style: none; }
+.item { break-inside: avoid; page-break-inside: avoid; margin-bottom: 22px; }
+.item a { display: block; }
+.item__corpo { display: grid; gap: 4px; min-width: 0; }
+.item__linha { display: flex; align-items: baseline; gap: 12px; }
+.item__desc em { font-style: normal; font-size: 18px; font-weight: 700; letter-spacing: .04em; color: var(--cor-marca); white-space: nowrap; }
+.item__ponto { flex: none; width: 15px; height: 15px; border-radius: 50%; background: var(--c); align-self: flex-start; margin-top: 15px; box-shadow: inset 0 0 0 1.5px rgb(59 20 36 / .18); }
+.item__nome { flex: 0 1 auto; font-family: var(--fonte-display); font-style: italic; font-weight: 600; font-size: 36px; line-height: 1.08; letter-spacing: -.01em; }
+.item__guia { flex: 1; min-width: 24px; border-bottom: 2.5px dotted var(--cor-borda-forte); translate: 0 -8px; }
+.item__preco { flex: none; font-size: 26px; white-space: nowrap; }
+.item__preco b { font-weight: 700; }
+.item__preco small { font-size: 18px; color: var(--cor-texto-suave); }
+.item__preco em { font-style: normal; font-size: 19px; font-weight: 700; letter-spacing: .04em; color: var(--cor-marca); }
+.item__desc { padding-left: 27px; font-size: 21px; line-height: 1.38; color: var(--cor-texto-suave); }
+
+/* ---------- verso: bolos, como pedir, contato ---------- */
+.verso {
+  break-before: page; page-break-before: always;
+  min-height: calc(1527px - 180px); display: flex; flex-direction: column;
+}
+.verso__sobre { font-size: 22px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--cor-marca-texto); }
+.verso__titulo { margin: 6px 0 40px; font-family: var(--fonte-display); font-style: italic; font-weight: 500; font-size: 136px; line-height: .9; letter-spacing: -.025em; }
+.itens--bolos .item { margin-bottom: 30px; }
+.itens--bolos .item__nome { font-size: 46px; }
+.itens--bolos .item__ponto { margin-top: 19px; width: 17px; height: 17px; }
+.itens--bolos .item__desc { font-size: 24px; padding-left: 29px; max-width: 36em; }
+.itens--bolos .item__desc em { font-size: 20px; }
+.como { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 40px 0; border-top: 1.5px solid var(--cor-borda-forte); }
+.como b { font-family: var(--fonte-display); font-style: italic; font-weight: 600; font-size: 40px; }
+.como p { margin-top: 10px; font-size: 23px; line-height: 1.45; color: var(--cor-texto-suave); }
+
+/* ---------- rodapé ---------- */
+.rodape { margin-top: auto; padding-top: 30px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+.rodape__contato { margin-top: 34px; display: flex; justify-content: center; gap: 20px; font-size: 30px; font-weight: 700; }
+.rodape__cidade { margin-top: 22px; font-size: 19px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--cor-acento-texto); }
+
+/* ---------- versão com fotos (carta.html?fotos) ---------- */
+.carta--fotos .item a { display: grid; grid-template-columns: 112px 1fr; column-gap: 22px; align-items: start; }
+.carta--fotos .item__foto {
+  width: 112px; height: 128px; border-radius: 24px; background: var(--fundo); overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center; padding: 8px 6px 6px;
+}
+.carta--fotos .item__foto img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.carta--fotos .item__foto i { align-self: center; font-family: var(--fonte-display); font-style: italic; font-weight: 600; font-size: 64px; color: var(--tinta); }
+.carta--fotos .item__desc { padding-left: 0; }
+.carta--fotos .itens--bolos .item a { grid-template-columns: 170px 1fr; column-gap: 34px; }
+.carta--fotos .itens--bolos .item__foto { width: 170px; height: 204px; border-radius: 30px; background: #fff8fd; padding: 10px 8px 0; }
+.carta--fotos .itens--bolos .item__corpo { padding-top: 30px; }
+.carta--fotos .itens--bolos .item__desc { padding-left: 0; }

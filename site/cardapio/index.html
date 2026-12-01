@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cardápio · Recheados by Bi</title>
+  <meta name="description" content="Cardápio da Recheados by Bi: copos da felicidade, tortinhas, mousse e pavê no delivery, e bolos por encomenda. Recife.">
+  <meta name="theme-color" content="#FFE8FA">
+  <meta property="og:title" content="Cardápio · Recheados by Bi">
+  <meta property="og:description" content="Docinhos no delivery e bolos por encomenda em Recife.">
+  <meta property="og:image" content="../img/doces/maracuja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="cardapio.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="../" aria-label="Recheados by Bi Confeitaria, ir para o site"></a>
+    <a class="topo__insta" href="https://www.instagram.com/recheadosbybi/" target="_blank" rel="noopener">@recheadosbybi</a>
+  </header>
+
+  <main class="folha">
+    <div class="abertura">
+      <h1 class="abertura__titulo">Cardápio</h1>
+      <p class="abertura__sub">Docinhos no delivery, bolos por encomenda. Toque num sabor para pedir.</p>
+    </div>
+
+    <nav class="atalhos" aria-label="Categorias" data-atalhos></nav>
+
+    <div data-categorias></div>
+    <p class="nota" data-nota-precos hidden>Valores no WhatsApp.</p>
+
+    <section id="bolos" aria-labelledby="t-bolos">
+      <h2 class="secao" id="t-bolos"><span aria-hidden="true"></span>Bolos por encomenda</h2>
+      <p class="secao__sub">Cada bolo é feito sob medida. Combine a data e o tamanho com a Bi pelo WhatsApp.</p>
+      <ul class="bolos" data-lista-bolos></ul>
+    </section>
+
+    <p class="rodape"><a href="../">Ver o site completo</a></p>
+  </main>
+
+  <nav class="barra" aria-label="Pedidos">
+    <a class="barra__btn barra__btn--cheio" data-pedir-geral href="#" target="_blank" rel="noopener">Pedir docinho <span aria-hidden="true">↗</span></a>
+    <a class="barra__btn" data-encomenda href="#" target="_blank" rel="noopener">Encomendar bolo <span aria-hidden="true">↗</span></a>
+  </nav>
+
+  <script type="module" src="cardapio.js"></script>
+</body>
+</html>

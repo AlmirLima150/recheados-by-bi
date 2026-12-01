@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recheados by Bi · Confeitaria em Recife</title>
+  <meta name="description" content="Copos da felicidade, tortinhas, mousse e pavê no delivery, e bolos por encomenda. Recheados by Bi, confeitaria em Recife.">
+  <meta name="theme-color" content="#FCE9DA">
+  <meta property="og:title" content="Recheados by Bi · Confeitaria">
+  <meta property="og:description" content="Docinhos no delivery e bolos por encomenda em Recife.">
+  <meta property="og:image" content="img/doces/maracuja.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="preload" as="image" href="img/doces/maracuja.png">
+  <script>
+    // Rede de segurança: a UI do hero só fica escondida com JS ligado, e nunca por mais de 9 s.
+    // Se o app.js (módulo) não rodar, a página revela tudo na hora e mostra o conteúdo estático.
+    // Isso acontece ao abrir o index.html direto do disco (file://): o navegador bloqueia módulos.
+    document.documentElement.classList.add('js');
+    function liberarHero() { var h = document.querySelector('.hero'); if (h) h.classList.add('is-revealed'); }
+    setTimeout(liberarHero, 9000);
+    // módulos rodam antes do DOMContentLoaded; se a marca não estiver lá, o app.js falhou
+    addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        if (window.__recheadosOk) return;
+        document.documentElement.classList.add('sem-app');
+        if (location.protocol === 'file:') document.documentElement.classList.add('em-arquivo');
+        liberarHero();
+      }, 150);
+    });
+  </script>
+</head>
+<body>
+  <a class="pular" href="#docinhos">Pular para os docinhos</a>
+
+  <header class="topo">
+    <a class="logo" href="#docinhos" aria-label="Recheados by Bi Confeitaria, início"></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#docinhos">Docinhos</a>
+      <a href="#jeito">O jeito</a>
+      <a href="#bolos">Encomendas</a>
+      <a href="cardapio/">Cardápio</a>
+    </nav>
+    <div class="topo__acoes">
+      <a class="topo__sec" href="https://www.instagram.com/recheadosbybi/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+      <a class="pilula pilula--escura" data-pedir-geral href="#" target="_blank" rel="noopener">Pedir agora</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 · HERO: um universo por sabor, com abertura coreografada (REVEAL_AT em app.js) -->
+    <section id="docinhos" class="hero universo" aria-roledescription="carrossel" aria-label="Docinhos no delivery">
+      <div class="fundos" aria-hidden="true"></div>
+
+      <div class="cena" aria-hidden="true">
+        <p class="nome-gigante">Maracujá</p>
+        <div class="flutuantes flutuantes--tras"></div>
+      </div>
+
+      <!-- mídia principal: <video> entra aqui se HERO_VIDEO estiver preenchido; sem vídeo, a foto recortada é o fallback -->
+      <figure class="palco">
+        <img class="copo" src="img/doces/maracuja.png" alt="" width="541" height="651" decoding="async">
+        <span class="sombra" aria-hidden="true"></span>
+      </figure>
+      <div class="flutuantes flutuantes--frente cena-frente" aria-hidden="true"></div>
+
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="hero__copy">
+        <p class="eyebrow rv" style="--d:1"><span class="filete" aria-hidden="true"></span><span class="ficha__n">01</span>&thinsp;/&thinsp;<span class="ficha__total">08</span> · No delivery</p>
+        <div class="rv" style="--d:2">
+          <h1 class="titulo"><span class="titulo__linha ficha__tipo">Copo da felicidade</span> <em class="ficha__nome">Maracujá</em></h1>
+        </div>
+        <div class="rv" style="--d:3"><p class="sub ficha__desc">Camadas de creme, massa e calda de maracujá com sementes, fechadas com chantilly.</p></div>
+        <p class="aviso-sem-app"><span class="so-arquivo">Arquivo aberto direto do computador: o navegador bloqueia os scripts do site. Abra pelo servidor (http://localhost:5179) para ver os sabores.</span><span class="so-rede">Os outros sabores não carregaram.</span> Peça qualquer sabor pelo <a href="https://wa.me/5581979016142">WhatsApp</a>.</p>
+        <div class="acoes rv" style="--d:4">
+          <a class="pilula pilula--cheia ficha__pedir" href="https://wa.me/5581979016142" target="_blank" rel="noopener"><span class="pilula__txt">Pedir no delivery</span><span class="pilula__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+          <a class="link-sub" href="cardapio/">Ver o cardápio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="cluster" aria-label="O sabor de perto">
+        <div class="prova rv" style="--d:3">
+          <ul class="prova__fila" aria-hidden="true"></ul>
+          <p class="prova__txt"><strong class="prova__n">8 sabores</strong> no delivery, <span>um de cada vez</span></p>
+        </div>
+        <div class="cards">
+          <article class="card rv" style="--d:5">
+            <header class="card__cab"><span>De perto</span><span>/ 01</span></header>
+            <div class="card__thumb"><canvas data-crop="0.5,0.2,0.56" width="320" height="320" aria-hidden="true"></canvas></div>
+            <p class="card__metrica">Topo</p>
+            <p class="card__legenda">o acabamento do copo</p>
+            <p class="pontos" aria-hidden="true"><i></i><i></i><i></i></p>
+          </article>
+          <article class="card card--baixo rv" style="--d:6">
+            <header class="card__cab"><span>Linha</span><span>/ 02</span></header>
+            <div class="card__thumb"><canvas data-crop="0.5,0.64,0.56" width="320" height="320" aria-hidden="true"></canvas></div>
+            <p class="card__metrica card__linha-n">4 sabores</p>
+            <p class="card__legenda card__linha-txt">de copo da felicidade</p>
+            <p class="pontos" aria-hidden="true"><i></i><i></i><i></i></p>
+          </article>
+        </div>
+      </aside>
+
+      <div class="faixa rv" style="--d:7">
+        <p class="faixa__tag"><span class="mono">Delivery · Encomendas</span> <em>feito à mão pela Bi</em></p>
+        <nav class="seletor" aria-label="Escolha o sabor">
+          <button class="seta seta--ant" type="button" aria-label="Sabor anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+          <ol class="seletor__lista"></ol>
+          <button class="seta seta--prox" type="button" aria-label="Próximo sabor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </nav>
+        <p class="faixa__meta mono">Recife · PE</p>
+        <button class="replay" type="button" aria-label="Rever a abertura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Replay</button>
+      </div>
+
+      <noscript>
+        <p class="sem-js">Ative o JavaScript para ver os sabores, ou peça direto pelo <a href="https://wa.me/5581979016142">WhatsApp</a>.</p>
+      </noscript>
+    </section>
+
+    <!-- 02 · EDITORIAL: o jeito de fazer -->
+    <section id="jeito" class="editorial" aria-labelledby="jeito-titulo">
+      <header class="ed-cab sobe">
+        <div>
+          <p class="kicker"><span>02</span> O jeito da Bi</p>
+          <h2 id="jeito-titulo">Doce bom se monta em <em>camadas</em></h2>
+        </div>
+        <p class="ed-cab__texto">Cada copo da felicidade é montado à mão, uma camada por vez: creme, massa, calda e a cobertura no topo. Dá para ver tudo pela parede do copo antes da primeira colherada. Os sabores mudam; o jeito de montar, não.</p>
+      </header>
+
+      <div class="bento">
+        <article class="nota nota--escura sobe">
+          <p class="nota__rotulo mono">Nota 01 · Anatomia</p>
+          <h3>Um copo, quatro camadas</h3>
+          <p>A Bi monta de baixo para cima, alternando o que é macio com o que é crocante, e fecha com a cobertura que dá nome ao sabor.</p>
+          <svg class="diagrama desenha" viewBox="0 0 370 300" role="img" aria-label="Desenho de um copo com quatro camadas: massa, creme, calda e cobertura">
+            <path class="traco" d="M70 40 L96 270 Q160 282 224 270 L250 40"/>
+            <path class="traco" d="M70 40 Q160 56 250 40"/>
+            <path class="traco traco--camada" d="M93 238 Q160 252 227 238"/>
+            <path class="traco traco--camada" d="M88 190 Q160 204 232 190"/>
+            <path class="traco traco--camada" d="M82 136 Q160 150 238 136"/>
+            <path class="traco traco--camada" d="M76 88 Q160 102 244 88"/>
+            <path class="traco traco--topo" d="M100 40 Q118 6 160 14 Q204 6 220 40"/>
+            <g class="rotulos">
+              <line x1="250" y1="26" x2="292" y2="26"/><text x="296" y="30">cobertura</text>
+              <line x1="240" y1="112" x2="292" y2="112"/><text x="296" y="116">calda</text>
+              <line x1="234" y1="164" x2="292" y2="164"/><text x="296" y="168">creme</text>
+              <line x1="228" y1="216" x2="292" y2="216"/><text x="296" y="220">massa</text>
+            </g>
+          </svg>
+        </article>
+
+        <article class="nota sobe">
+          <p class="nota__rotulo mono">Nota 02 · Cor</p>
+          <h3>Cada sabor tem a sua cor</h3>
+          <p>A calda amarela do maracujá, o preto do Oreo, o verde da raspa de limão: a página muda de cor com o copo.</p>
+          <ul class="amostras" aria-label="Cores de três sabores">
+            <li><i style="--c:#FFD66B"></i>Maracujá</li>
+            <li><i style="--c:#1E1A1D"></i>Oreo</li>
+            <li><i style="--c:#D5EA8E"></i>Limão</li>
+          </ul>
+        </article>
+
+        <article class="nota sobe">
+          <p class="nota__rotulo mono">Nota 03 · Pedido</p>
+          <h3>A mensagem já sai pronta</h3>
+          <p>Escolheu o sabor? O botão abre o WhatsApp da Bi com o nome do doce escrito. É só mandar e combinar a entrega.</p>
+          <p class="nota__chat"><span>Oi, Bi! Quero pedir no delivery: Copo da felicidade de maracujá</span></p>
+        </article>
+
+        <article class="nota nota--larga sobe">
+          <div>
+            <p class="nota__rotulo mono">Nota 04 · Encomenda</p>
+            <h3>Bolo, só do seu jeito</h3>
+            <p>Os bolos não ficam na vitrine do delivery: cada um é combinado com quem pede, do sabor às cores, e feito para a data.</p>
+            <a class="link-sub" href="#bolos">Ver bolos já feitos <span aria-hidden="true">↓</span></a>
+          </div>
+          <svg class="geo desenha" viewBox="0 0 220 180" aria-hidden="true">
+            <rect class="traco" x="40" y="104" width="140" height="56" rx="6"/>
+            <rect class="traco" x="62" y="58" width="96" height="46" rx="6"/>
+            <path class="traco" d="M20 160 H200"/>
+            <circle class="ponto" cx="110" cy="40" r="10"/>
+            <path class="traco" d="M110 50 V58"/>
+          </svg>
+        </article>
+      </div>
+
+      <div class="metricas sobe" aria-label="Em números">
+        <div class="metrica">
+          <p class="metrica__n"><span data-n-sabores>8</span></p>
+          <p class="metrica__txt">sabores no delivery</p>
+          <div class="regua" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="metrica">
+          <p class="metrica__n"><span data-n-bolos>6</span></p>
+          <p class="metrica__txt">bolos já feitos na vitrine</p>
+          <p class="circulos" aria-hidden="true"><i></i><i></i></p>
+        </div>
+        <div class="metrica">
+          <p class="metrica__n">2</p>
+          <p class="metrica__txt">jeitos de pedir: delivery e encomenda</p>
+          <div class="brilho" aria-hidden="true"></div>
+        </div>
+        <div class="metrica">
+          <p class="metrica__n metrica__n--it">Recife</p>
+          <p class="metrica__txt">é de onde sai cada doce</p>
+          <svg class="curva desenha" viewBox="0 0 160 40" aria-hidden="true"><path class="traco" d="M2 34 C 40 34, 50 8, 80 14 S 130 30, 158 6"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · bolos por encomenda -->
+    <section id="bolos" class="bolos" aria-labelledby="bolos-titulo">
+      <div class="bolos__texto">
+        <p class="kicker"><span>03</span> Por encomenda</p>
+        <h2 id="bolos-titulo">Bolos para o <em>seu</em> dia</h2>
+        <p class="bolos__lead">Aniversário, mesversário, chá ou “só porque sim”: a Bi monta o bolo do seu jeito, com sabor, tamanho e decoração combinados com você.</p>
+        <ol class="passos">
+          <li><span>01</span><p><strong>Chame no WhatsApp</strong> com a data e a ideia: tema, cores ou uma foto de referência.</p></li>
+          <li><span>02</span><p><strong>Combine</strong> sabor, tamanho e decoração.</p></li>
+          <li><span>03</span><p><strong>Receba</strong> ou retire no dia combinado.</p></li>
+        </ol>
+        <p class="aviso">[PREENCHER: antecedência mínima para encomendas, por exemplo “peça com 5 dias de antecedência”]</p>
+        <a class="pilula pilula--cheia" data-encomenda href="#" target="_blank" rel="noopener"><span class="pilula__txt">Encomendar no WhatsApp</span><span class="pilula__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+      </div>
+      <div class="vitrine-area">
+        <p class="vitrine__dica" aria-hidden="true"><span class="so-pc">Clique num bolo para ver de perto</span><span class="so-cel">Deslize · toque para ampliar</span></p>
+        <ul class="vitrine" aria-label="Bolos já feitos pela Bi"></ul>
+      </div>
+    </section>
+
+    <!-- 04 · dúvidas -->
+    <section class="faq" aria-labelledby="faq-titulo">
+      <div class="faq__cab sobe">
+        <p class="kicker"><span>04</span> Antes de pedir</p>
+        <h2 id="faq-titulo">Dúvidas de <em>quem</em> está com vontade</h2>
+      </div>
+      <div class="faq__lista sobe">
+        <details>
+          <summary>Como faço o pedido?</summary>
+          <p>Escolha o sabor aqui no site e toque em “Pedir no delivery”. O WhatsApp da Bi abre com o nome do doce já escrito; é só enviar e combinar a entrega.</p>
+        </details>
+        <details>
+          <summary>Vocês entregam no meu bairro?</summary>
+          <p><span class="aviso aviso--inline">[PREENCHER: bairros atendidos e taxa de entrega]</span></p>
+        </details>
+        <details>
+          <summary>Com quanto tempo de antecedência encomendo um bolo?</summary>
+          <p><span class="aviso aviso--inline">[PREENCHER: antecedência mínima]</span> Para garantir a data, chame a Bi assim que souber o dia da festa.</p>
+        </details>
+        <details>
+          <summary>Quanto custa?</summary>
+          <p>Os valores dos docinhos e dos bolos a Bi passa pelo WhatsApp. No bolo, o preço depende do tamanho e da decoração que vocês combinarem.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- fechamento -->
+    <section class="fecho" aria-labelledby="fecho-titulo">
+      <h2 id="fecho-titulo" class="sobe">Escolha o sabor.<br><em>O resto é com a Bi.</em></h2>
+      <div class="fecho__acoes sobe">
+        <a class="pilula pilula--cheia" data-pedir-geral href="#" target="_blank" rel="noopener"><span class="pilula__txt">Pedir agora</span><span class="pilula__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        <a class="link-sub" href="#docinhos">Voltar aos sabores <span aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="zoom" aria-labelledby="zoom-nome">
+    <div class="zoom__caixa">
+      <button class="zoom__fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <figure class="zoom__palco">
+        <img class="zoom__img" src="" alt="" width="1000" height="1200">
+      </figure>
+      <div class="zoom__texto">
+        <p class="zoom__tipo"></p>
+        <h3 class="zoom__nome" id="zoom-nome"></h3>
+        <p class="zoom__desc"></p>
+        <p class="zoom__nota">Sabor, tamanho e cores você combina com a Bi.</p>
+        <div class="zoom__acoes">
+          <a class="pilula pilula--cheia zoom__pedir" href="#" target="_blank" rel="noopener">Quero um assim <span aria-hidden="true">↗</span></a>
+          <div class="setas">
+            <button class="seta zoom__ant" type="button" aria-label="Bolo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+            <button class="seta zoom__prox" type="button" aria-label="Próximo bolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <p class="zoom__conta" aria-hidden="true"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="rodape__logo" aria-hidden="true"></div>
+    <ul class="rodape__links">
+      <li><a href="https://www.instagram.com/recheadosbybi/" target="_blank" rel="noopener">Instagram @recheadosbybi</a></li>
+      <li><a data-whats href="#" target="_blank" rel="noopener">WhatsApp (81) 97901-6142</a></li>
+      <li><a href="cardapio/">Cardápio</a></li>
+      <li>Recheados by Bi Confeitaria · Recife · PE</li>
+    </ul>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Fotos originais: têm os nomes das crianças. NUNCA versionar.
+fotos-originais/
+
+# Links da planilha e da pasta Fotos do Drive (ficam só no PC). Modelo em dados/config.exemplo.json
+dados/config.json
+
+# Cópias de segurança locais e ferramentas do editor
+versoes/
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

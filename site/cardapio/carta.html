@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- Molde do cardápio em PDF, formato "carta tipográfica" (proporção A4, o texto corre pelas páginas).
+       Não é página do site: serve para gerar entregas/cardapio-recheados-by-bi-carta.pdf.
+       Como gerar: python ferramentas/gerar_cardapio_pdf.py. Os dados vêm da planilha, via ../js/sabores.js. -->
+  <title>Cardápio Recheados by Bi (carta)</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=block">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="carta.css">
+</head>
+<body>
+  <main class="carta" data-carta></main>
+  <script type="module" src="carta.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* lp-direção - tokens de "Recheados by Bi"
+   fontes: https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap
+   gerado por tokens.py em 2026-11-29: gerar --nome "Recheados by Bi" --fundo #FFE8FA --tinta #3B1424 --marca #D20D9A --acento #F5B800 --display "Bodoni Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900" --texto "Bricolage Grotesque:opsz,wdth,wght@12..96,75..100,400..800" --escala 1.333 --forma redonda --densidade normal --out lp/tokens.css
+   Edite à vontade, depois rode: python tokens.py checar <este arquivo> */
+
+:root {
+  color-scheme: light;
+
+  /* cor */
+  --cor-fundo: #ffe8fa;
+  --cor-superficie: #f8e0f2;
+  --cor-superficie-2: #eed5e7;
+  --cor-borda: #dec2d4;
+  --cor-borda-forte: #a18090;
+  --cor-texto-suave: #7a5565;
+  --cor-texto: #3b1424;
+  --cor-marca: #d20d9a;
+  --cor-marca-forte: #b20082;
+  --cor-marca-suave: #fdd3ee;
+  --cor-marca-texto: #ca0093;
+  --cor-sobre-marca: #ffffff;
+  --cor-acento: #f5b800;
+  --cor-acento-suave: #fee2e1;
+  --cor-acento-texto: #886400;
+  --cor-sobre-acento: #3b1424;
+
+  /* tipografia */
+  --fonte-display: "Bodoni Moda", ui-serif, Georgia, "Times New Roman", serif;
+  --fonte-texto: "Bricolage Grotesque", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --fonte-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  --tam-xs: clamp(0.633rem, 0.715rem + -0.091vw, 0.694rem);
+  --tam-sm: clamp(0.833rem, 0.83rem + 0.016vw, 0.844rem);
+  --tam-base: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);
+  --tam-md: clamp(1.2rem, 1.1rem + 0.444vw, 1.5rem);
+  --tam-lg: clamp(1.44rem, 1.254rem + 0.828vw, 1.999rem);
+  --tam-xl: clamp(1.728rem, 1.416rem + 1.388vw, 2.665rem);
+  --tam-2xl: clamp(2.074rem, 1.581rem + 2.19vw, 3.552rem);
+  --tam-3xl: clamp(2.488rem, 1.739rem + 3.328vw, 4.735rem);
+  --tam-4xl: clamp(2.986rem, 1.877rem + 4.927vw, 6.312rem);
+  --tam-5xl: clamp(4.3rem, 1.995rem + 10.245vw, 11.215rem);
+  --entrelinha-justa: 1.02;
+  --entrelinha-titulo: 1.12;
+  --entrelinha-texto: 1.55;
+  --medida: 65ch;
+  --medida-estreita: 45ch;
+
+  /* espaço */
+  --espaco-3xs: clamp(0.25rem, 0.24rem + 0.046vw, 0.281rem);
+  --espaco-2xs: clamp(0.5rem, 0.479rem + 0.093vw, 0.562rem);
+  --espaco-xs: clamp(0.75rem, 0.719rem + 0.139vw, 0.844rem);
+  --espaco-s: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);
+  --espaco-m: clamp(1.5rem, 1.438rem + 0.278vw, 1.688rem);
+  --espaco-l: clamp(2rem, 1.917rem + 0.37vw, 2.25rem);
+  --espaco-xl: clamp(3rem, 2.875rem + 0.556vw, 3.375rem);
+  --espaco-2xl: clamp(4rem, 3.833rem + 0.741vw, 4.5rem);
+  --espaco-3xl: clamp(6rem, 5.75rem + 1.111vw, 6.75rem);
+  --secao-compacta: clamp(2.5rem, 2rem + 2.222vw, 4rem);
+  --secao: clamp(4rem, 2.833rem + 5.185vw, 7.5rem);
+  --secao-ampla: clamp(5.5rem, 3.667rem + 8.148vw, 11rem);
+  --largura-pagina: 76rem;
+  --margem: clamp(1rem, 4vw, 3rem);
+
+  /* forma */
+  --raio-pequeno: 8px;
+  --raio-medio: 16px;
+  --raio-grande: 28px;
+  --raio-pilula: 999px;
+  --borda: 1px solid var(--cor-borda);
+  --borda-forte: 1px solid var(--cor-borda-forte);
+
+  /* profundidade (tingida pela tinta, nunca cinza-padrão) */
+  --sombra-baixa: 0 1px 1px rgb(59 20 36 / 0.05), 0 1px 3px rgb(59 20 36 / 0.07);
+  --sombra-media: 0 2px 4px rgb(59 20 36 / 0.05), 0 10px 20px -6px rgb(59 20 36 / 0.12);
+  --sombra-alta: 0 4px 8px rgb(59 20 36 / 0.05), 0 28px 56px -16px rgb(59 20 36 / 0.22);
+  --sombra-dura: 0.25rem 0.25rem 0 var(--cor-texto);
+
+  /* movimento */
+  --ease-saida: cubic-bezier(.16, 1, .3, 1);
+  --ease-entrada-saida: cubic-bezier(.65, 0, .35, 1);
+  --ease-mola: linear(0, .32 8%, .72 17%, 1.02 28%, 1.08 36%, 1.04 47%, .99 62%, 1);
+  --dur-rapida: 140ms;
+  --dur-media: 280ms;
+  --dur-lenta: 640ms;
+}

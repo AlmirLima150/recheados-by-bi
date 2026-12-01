@@ -1,0 +1,79 @@
+{
+  "_leia": "Ajustes feitos à mão por produto (chave = id da planilha). Vale sobre o que o script calcula: rotulo (texto da mensagem do WhatsApp), cores do universo (fundo, brilho, tinta), pasta de ingredientes e alt dos bolos. Produto novo não precisa estar aqui.",
+  "produtos": {
+    "maracuja": {
+      "rotulo": "Copo da felicidade de maracujá",
+      "fundo": "#FCE9DA",
+      "brilho": "#FFD66B",
+      "tinta": "#5B2466",
+      "ingrediente": "maracuja"
+    },
+    "ninho-nutella": {
+      "rotulo": "Copo da felicidade de Ninho com Nutella",
+      "fundo": "#F6E7E1",
+      "brilho": "#EBCBA9",
+      "tinta": "#4E2414",
+      "ingrediente": "nutella"
+    },
+    "oreo": {
+      "rotulo": "Copo da felicidade de Oreo",
+      "fundo": "#ECE4EA",
+      "brilho": "#FFFFFF",
+      "tinta": "#1E1A1D",
+      "ingrediente": "oreo"
+    },
+    "pacoca": {
+      "rotulo": "Copo da felicidade de paçoca",
+      "fundo": "#F7E5D6",
+      "brilho": "#EEC48E",
+      "tinta": "#6B3E17",
+      "ingrediente": "pacoca"
+    },
+    "mousse-brownie": {
+      "rotulo": "Mousse de chocolate com brownie",
+      "fundo": "#F2E0DD",
+      "brilho": "#DDB09A",
+      "tinta": "#3A1A10",
+      "ingrediente": "chocolate"
+    },
+    "pave": {
+      "rotulo": "Pavê",
+      "fundo": "#F8E9DD",
+      "brilho": "#F1D4A8",
+      "tinta": "#5E3018",
+      "ingrediente": "biscoito"
+    },
+    "tortinha-leite-condensado": {
+      "rotulo": "Tortinha de leite condensado",
+      "fundo": "#FCEFDF",
+      "brilho": "#F6D48C",
+      "tinta": "#7A4A12",
+      "ingrediente": "leite"
+    },
+    "tortinha-limao": {
+      "rotulo": "Tortinha de limão",
+      "fundo": "#EEF2DE",
+      "brilho": "#D5EA8E",
+      "tinta": "#2F5A16",
+      "ingrediente": "limao"
+    },
+    "bolo-chocolate-morangos": {
+      "alt": "Bolo de chocolate com ganache escorrendo, rosas de brigadeiro e morangos frescos no topo"
+    },
+    "bolo-lacos": {
+      "alt": "Bolo branco com babados de chantilly, laços de cetim marrom e coraçõezinhos de chocolate"
+    },
+    "bolo-melancia": {
+      "alt": "Bolo decorado como uma fatia de melancia, vermelho com sementes e base verde"
+    },
+    "bolo-carros": {
+      "alt": "Bolo infantil azul com tema de carros de corrida, topo de areia e bandeiras quadriculadas"
+    },
+    "bolo-mickey": {
+      "alt": "Bolo infantil vermelho com tema do Mickey, botões amarelos e luvas brancas"
+    },
+    "bolo-shrek": {
+      "alt": "Bolo infantil verde com tema do Shrek, cogumelos vermelhos e folhagens"
+    }
+  }
+}
