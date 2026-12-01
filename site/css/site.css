@@ -641,8 +641,10 @@ html:has(.zoom[open]) { overflow: hidden; }
 @media (max-width: 720px) {
   .zoom { width: calc(100vw - 1.5rem); max-height: calc(100dvh - 1.5rem); }
   .zoom__caixa { grid-template-columns: 1fr; max-height: calc(100dvh - 1.5rem); }
-  .zoom__palco { aspect-ratio: 1 / 1; display: grid; place-items: end center; }
-  .zoom__img { position: absolute; inset: 0; height: 100%; max-height: none; padding: 5% 14% 3%; }
+  /* a foto ocupa espaço próprio (sem aspect-ratio + position:absolute, que o Safari do iPhone
+     desenhava com altura zero e a foto sumia) */
+  .zoom__palco { display: block; align-self: start; }
+  .zoom__img { position: relative; inset: auto; width: 100%; height: auto; max-height: 50vh; max-height: 50dvh; object-fit: contain; padding: 5% 14% 3%; }
   .zoom__texto { padding: var(--espaco-m) var(--espaco-m) var(--espaco-l); }
   .zoom__nome { font-size: var(--tam-xl); }
 }
