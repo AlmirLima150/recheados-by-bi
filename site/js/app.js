@@ -1,6 +1,7 @@
 // ?v= nos imports: muda junto com o index.html (python ferramentas/versao.py) para furar o cache
-import { SABORES, BOLOS, CONTATO, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from './sabores.js?v=20261201-0043';
-import { pecasDe } from './ingredientes.js?v=20261201-0043';
+import { SABORES, CARDAPIO, CONTATO, linkPedido, linkWhats, fotoDoce } from './sabores.js?v=20261203-1328';
+import { pecasDe } from './ingredientes.js?v=20261203-1328';
+import { TIPOS } from './encomendas.js?v=20261203-1328';
 
 window.__recheadosOk = true; // avisa a rede de segurança do <head> que o app rodou
 
@@ -64,12 +65,12 @@ const doisDigitos = (n) => String(n).padStart(2, '0');
 $('.ficha__total').textContent = doisDigitos(SABORES.length);
 $('.prova__n').textContent = `${SABORES.length} sabores`;
 $$('[data-n-sabores]').forEach((el) => { el.textContent = SABORES.length; });
-$$('[data-n-bolos]').forEach((el) => { el.textContent = BOLOS.length; });
+$$('[data-n-tipos]').forEach((el) => { el.textContent = TIPOS.length; });
 
 // ---------- links ----------
 const pedidoGeral = CONTATO.ifood || linkWhats('Oi, Bi! Quero fazer um pedido no delivery 🍰');
 $$('[data-pedir-geral]').forEach((a) => { a.href = pedidoGeral; });
-$$('[data-encomenda]').forEach((a) => { a.href = linkWhats('Oi, Bi! Quero encomendar um bolo para o dia ___. A ideia é: '); });
+$$('[data-encomenda]').forEach((a) => { a.href = linkWhats('Oi, Bi! Quero fazer uma encomenda para o dia ___. A ideia é: '); });
 $$('[data-whats]').forEach((a) => { a.href = linkWhats('Oi, Bi! '); });
 
 // ---------- captura cromática: --bg e --ghost a partir da mídia ----------
@@ -189,32 +190,38 @@ if (HERO_VIDEO && !calmo) {
 }
 setTimeout(revelar, HARD_TIMEOUT_MS);
 
-// ---------- vitrine de bolos ----------
-const srcBolo = (b) => fotoBolo(b.id);
-const vitrine = $('.vitrine');
-BOLOS.forEach((b, i) => {
-  const li = document.createElement('li');
-  li.className = 'bolo';
-  li.style.setProperty('--i', i);
-  li.innerHTML = `
-    <button class="bolo__abrir" type="button" aria-haspopup="dialog" aria-label="Ver de perto: ${b.titulo}">
-      <img src="${srcBolo(b)}" alt="${b.alt}" loading="lazy" decoding="async" width="1000" height="1200">
-    </button>
-    <div class="bolo__rodape">
-      <div>
-        <p class="bolo__tipo">${b.tipo}</p>
-        <h3 class="bolo__nome">${b.titulo}</h3>
-      </div>
-      <a class="bolo__quero" href="${linkBolo(b.titulo)}" target="_blank" rel="noopener" aria-label="Quero um bolo assim: ${b.titulo}">Quero um assim <span aria-hidden="true">↗</span></a>
-    </div>`;
-  li.querySelector('.bolo__abrir').addEventListener('click', () => abrirBolo(i));
-  vitrine.append(li);
-});
+// ---------- todos os docinhos do delivery (foto, descrição, preço quando houver) ----------
+// Guardado com `if`: um erro aqui antes do ir() do fim deixaria o hero vazio.
+const listaDocinhos = $('.docinhos');
+if (listaDocinhos) {
+  CARDAPIO.filter((p) => !p.bolo).forEach((p, i) => {
+    const li = document.createElement('li');
+    li.className = 'doce';
+    li.style.setProperty('--i', i);
+    li.style.setProperty('--fundo', p.fundo || '#FCE9DA');
+    li.style.setProperty('--brilho', p.brilho || '#FFFFFF');
+    const foto = p.foto
+      ? `<img src="${fotoDoce(p.id)}" alt="${p.alt || p.rotulo}" loading="lazy" decoding="async">`
+      : `<i class="doce__inicial" aria-hidden="true">${p.nome[0]}</i>`;
+    li.innerHTML = `
+      <figure class="doce__foto">${foto}</figure>
+      <div class="doce__corpo">
+        <p class="doce__tipo">${p.categoria}</p>
+        <h3 class="doce__nome">${p.nome}</h3>
+        <p class="doce__desc">${p.descricao}</p>
+        <div class="doce__rodape">
+          ${p.preco ? `<p class="doce__preco">${p.preco}</p>` : ''}
+          <a class="doce__pedir" href="${linkPedido(p.rotulo)}" target="_blank" rel="noopener" aria-label="Pedir ${p.rotulo}">Pedir <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>`;
+    listaDocinhos.append(li);
+  });
+}
 
 // ---------- entrada no scroll ----------
 $$('.desenha .traco').forEach((el) => el.setAttribute('pathLength', '1'));
 if ('IntersectionObserver' in window && !calmo) {
-  vitrine.classList.add('vitrine--espera');
+  listaDocinhos?.classList.add('docinhos--espera');
   const obs = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -224,52 +231,12 @@ if ('IntersectionObserver' in window && !calmo) {
       obs.unobserve(e.target);
     });
   }, { threshold: 0.18 });
-  $$('.sobe, .bolo').forEach((el) => obs.observe(el));
+  $$('.sobe, .doce').forEach((el) => obs.observe(el));
 } else {
   $$('.sobe').forEach((el) => el.classList.add('visto'));
   $$('.desenha').forEach((el) => el.classList.add('desenhado'));
 }
 
-// ---------- bolo de perto (dialog) ----------
-const zoom = $('.zoom');
-const zImg = $('.zoom__img');
-let boloAtual = 0;
-
-function mostrarBolo(i, dir = 0) {
-  boloAtual = (i + BOLOS.length) % BOLOS.length;
-  const b = BOLOS[boloAtual];
-  zImg.src = srcBolo(b);
-  zImg.alt = b.alt;
-  $('.zoom__tipo').textContent = b.tipo;
-  $('.zoom__nome').textContent = b.titulo;
-  $('.zoom__desc').textContent = b.descricao;
-  $('.zoom__pedir').href = linkBolo(b.titulo);
-  $('.zoom__conta').textContent = `${doisDigitos(boloAtual + 1)} / ${doisDigitos(BOLOS.length)}`;
-  if (dir && !calmo) {
-    zImg.classList.remove('entra-esq', 'entra-dir');
-    void zImg.offsetWidth;
-    zImg.classList.add(dir > 0 ? 'entra-dir' : 'entra-esq');
-  }
-}
-function abrirBolo(i) { mostrarBolo(i); zoom.showModal(); }
-
-$('.zoom__fechar').addEventListener('click', () => zoom.close());
-$('.zoom__ant').addEventListener('click', () => mostrarBolo(boloAtual - 1, -1));
-$('.zoom__prox').addEventListener('click', () => mostrarBolo(boloAtual + 1, 1));
-zoom.addEventListener('click', (e) => { if (e.target === zoom) zoom.close(); });
-zoom.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') mostrarBolo(boloAtual - 1, -1);
-  if (e.key === 'ArrowRight') mostrarBolo(boloAtual + 1, 1);
-});
-let toqueX = null;
-zoom.addEventListener('touchstart', (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
-zoom.addEventListener('touchend', (e) => {
-  if (toqueX === null) return;
-  const dx = e.changedTouches[0].clientX - toqueX;
-  if (Math.abs(dx) > 50) mostrarBolo(boloAtual + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-  toqueX = null;
-});
-addEventListener('load', () => BOLOS.forEach((b) => { const im = new Image(); im.src = srcBolo(b); }), { once: true });
 
 // ---------- fundo: o novo se espalha como calda a partir do lado do gesto ----------
 function trocarFundo(s, dir) {
@@ -455,7 +422,7 @@ $('.seta--prox').addEventListener('click', () => ir(atual + 1, 1));
 let heroVisivel = true;
 new IntersectionObserver(([e]) => { heroVisivel = e.intersectionRatio > 0.4; }, { threshold: [0, 0.4, 1] }).observe(hero);
 addEventListener('keydown', (e) => {
-  if (!heroVisivel || zoom.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!heroVisivel || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.target.closest('details, summary')) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1, 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); ir(atual - 1, -1); }

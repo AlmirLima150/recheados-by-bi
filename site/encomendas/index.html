@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- base na raiz do site: css/, js/ e img/ funcionam igual à página inicial -->
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Encomendas · Recheados by Bi</title>
+  <meta name="description" content="Bolos decorados e infantis, doces personalizados, brigadeiros e lembrancinhas por encomenda. Recheados by Bi, confeitaria em Recife.">
+  <meta name="theme-color" content="#FFE8FA">
+  <meta property="og:title" content="Encomendas · Recheados by Bi">
+  <meta property="og:description" content="Bolos, doces personalizados e lembrancinhas por encomenda em Recife.">
+  <meta property="og:image" content="img/bolos/recortes/bolo-chocolate-morangos.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=20261203-1328">
+  <link rel="stylesheet" href="css/site.css?v=20261203-1328">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="pular" href="encomendas/#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a class="logo" href="./" aria-label="Recheados by Bi Confeitaria, início"></a>
+    <nav class="menu" aria-label="Seções">
+      <a href="./">Início</a>
+      <a href="delivery/">Delivery</a>
+      <a href="encomendas/" aria-current="page">Encomendas</a>
+      <a href="cardapio/">Cardápio</a>
+    </nav>
+    <div class="topo__acoes">
+      <a class="topo__sec" href="https://www.instagram.com/recheadosbybi/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+      <a class="pilula pilula--escura" data-encomenda href="https://wa.me/5581979016142" target="_blank" rel="noopener">Encomendar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- VISÃO GERAL: os tipos de encomenda (sem ?tipo= ou com um tipo que não existe) -->
+    <section class="bolos enc-geral" aria-labelledby="geral-titulo">
+      <div class="bolos__texto">
+        <p class="enc__trilha"><a href="./">Início</a> / Encomendas</p>
+        <p class="kicker"><span>01</span> Por encomenda</p>
+        <h1 id="geral-titulo" class="enc-geral__titulo">Encomendas para o <em>seu</em> dia</h1>
+        <p class="bolos__lead">Aniversário, mesversário, chá ou “só porque sim”: bolos, docinhos e lembrancinhas feitos para a sua data, com sabor, tamanho e decoração combinados com a Bi.</p>
+        <ol class="passos">
+          <li><span>01</span><p><strong>Escolha o tipo</strong> e veja fotos, tamanhos e sabores.</p></li>
+          <li><span>02</span><p><strong>Chame no WhatsApp</strong> com a data e a ideia: tema, cores ou uma foto de referência.</p></li>
+          <li><span>03</span><p><strong>Receba</strong> ou retire no dia combinado.</p></li>
+        </ol>
+        <a class="pilula pilula--cheia" data-encomenda href="https://wa.me/5581979016142" target="_blank" rel="noopener"><span class="pilula__txt">Encomendar no WhatsApp</span><span class="pilula__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+      </div>
+      <div class="tipos-area">
+        <p class="vitrine__dica" aria-hidden="true">Toque num tipo para ver fotos, tamanhos e sabores</p>
+        <ul class="tipos" aria-label="Tipos de encomenda"></ul>
+        <noscript><p class="sem-js-enc">Ative o JavaScript para ver os tipos, ou chame a Bi no <a href="https://wa.me/5581979016142">WhatsApp</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- UM TIPO: galeria de inspiração + ficha para encomendar (encomendas/?tipo=<id>) -->
+    <section class="enc" aria-labelledby="tipo-titulo" hidden>
+      <p class="enc__trilha"><a href="./">Início</a> / <a href="encomendas/">Encomendas</a> / <span class="enc__trilha-nome"></span></p>
+      <header class="enc__cab">
+        <h1 id="tipo-titulo"></h1>
+        <div>
+          <p class="enc__desc"></p>
+          <a class="pilula pilula--cheia enc__pedir" href="https://wa.me/5581979016142" target="_blank" rel="noopener"><span class="pilula__txt">Encomendar no WhatsApp</span><span class="pilula__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        </div>
+      </header>
+      <nav aria-label="Outros tipos de encomenda"><ul class="enc__tipos"></ul></nav>
+
+      <div class="enc__corpo">
+        <div class="enc__galeria">
+          <div class="enc__galeria-cab"><h2>Inspirações</h2><p class="vitrine__dica enc__galeria-dica" aria-hidden="true"></p></div>
+          <ul class="vitrine" aria-label="Fotos de inspiração"></ul>
+        </div>
+        <aside class="ficha-enc" aria-label="Para encomendar">
+          <h2>Para encomendar</h2>
+          <div class="ficha-enc__blocos"></div>
+          <a class="pilula pilula--cheia ficha-enc__pedir" href="https://wa.me/5581979016142" target="_blank" rel="noopener"><span class="pilula__txt">Chamar a Bi no WhatsApp</span><span class="pilula__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="zoom" aria-labelledby="zoom-nome">
+    <div class="zoom__caixa">
+      <button class="zoom__fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <figure class="zoom__palco">
+        <img class="zoom__img" src="" alt="" width="1000" height="1200">
+      </figure>
+      <div class="zoom__texto">
+        <p class="zoom__tipo"></p>
+        <h3 class="zoom__nome" id="zoom-nome"></h3>
+        <p class="zoom__desc"></p>
+        <p class="zoom__nota">Sabor, tamanho e cores você combina com a Bi.</p>
+        <div class="zoom__acoes">
+          <a class="pilula pilula--cheia zoom__pedir" href="https://wa.me/5581979016142" target="_blank" rel="noopener">Quero um assim <span aria-hidden="true">↗</span></a>
+          <div class="setas">
+            <button class="seta zoom__ant" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+            <button class="seta zoom__prox" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <p class="zoom__conta" aria-hidden="true"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="rodape__logo" aria-hidden="true"></div>
+    <ul class="rodape__links">
+      <li><a href="https://www.instagram.com/recheadosbybi/" target="_blank" rel="noopener">Instagram @recheadosbybi</a></li>
+      <li><a data-whats href="https://wa.me/5581979016142" target="_blank" rel="noopener">WhatsApp (81) 97901-6142</a></li>
+      <li><a href="delivery/">Delivery</a></li>
+      <li>Recheados by Bi Confeitaria · Recife · PE</li>
+    </ul>
+  </footer>
+
+  <script type="module" src="encomendas/encomendas.js?v=20261203-1328"></script>
+</body>
+</html>

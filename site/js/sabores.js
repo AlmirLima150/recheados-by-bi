@@ -20,7 +20,7 @@ export function linkPedido(sabor) {
 // Para mudar sabor, preço, foto ou categoria: edite a planilha e rode
 //   python ferramentas/sincronizar_cardapio.py
 // Ajustes finos por produto (cores, pasta de ingredientes, texto da mensagem) ficam em dados/ajustes.json.
-import { PRODUTOS, ATUALIZADO } from './catalogo.js?v=20261201-0043';
+import { PRODUTOS, ATUALIZADO } from './catalogo.js?v=20261203-1328';
 
 // Fotos com a data da última sincronização no endereço: quando a planilha troca uma foto,
 // o endereço muda e o cache do Cloudflare (4 h) não segura a foto antiga.
