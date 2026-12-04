@@ -1,6 +1,6 @@
 // Cardápio digital. Os produtos vêm da planilha (via ../js/catalogo.js, gerado pelo comando
 // python ferramentas/sincronizar_cardapio.py). Contatos e links ficam em ../js/sabores.js.
-import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from '../js/sabores.js?v=20261203-1328';
+import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from '../js/sabores.js?v=20261203-2125';
 
 const el = (tag, attrs = {}, ...filhos) => {
   const n = document.createElement(tag);

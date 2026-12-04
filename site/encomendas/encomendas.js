@@ -1,7 +1,7 @@
 // Página de encomendas. Sem ?tipo= mostra os tipos; com ?tipo=<id> mostra a galeria de
 // inspiração e a ficha (tamanhos, sabores, antecedência...). Dados em ../js/encomendas.js.
-import { TIPOS, pendente, linkTipo } from '../js/encomendas.js?v=20261203-1328';
-import { BOLOS, linkWhats, fotoBolo } from '../js/sabores.js?v=20261203-1328';
+import { TIPOS, pendente, linkTipo } from '../js/encomendas.js?v=20261203-2125';
+import { BOLOS, linkWhats, fotoBolo } from '../js/sabores.js?v=20261203-2125';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -40,7 +40,6 @@ function mostrarGeral() {
       <a class="tipo__link" href="${linkTipo(t)}">
         <span class="tipo__capa tipo__capa--${fotos.length}" aria-hidden="true">${capa}</span>
         <span class="tipo__corpo">
-          <span class="tipo__n">${doisDigitos(i + 1)}</span>
           <span class="tipo__nome">${esc(t.nome)}</span>
           <span class="tipo__chamada">${esc(t.chamada)}</span>
           <span class="tipo__meta">${fotos.length ? `${fotos.length} fotos de inspiração` : 'Fotos em breve'} <span aria-hidden="true">→</span></span>
@@ -84,7 +83,7 @@ function mostrarTipo(t) {
   const fotos = t.fotos.map((id) => bolosPorId.get(id)).filter(Boolean);
   const galeria = $('.enc__galeria .vitrine');
   if (!fotos.length) {
-    galeria.outerHTML = `<p class="enc__vazio"><strong>Fotos em breve</strong>A Bi está separando fotos de ${esc(t.nome.toLowerCase())} já feitos. Enquanto isso, chame no WhatsApp e peça para ver.</p>`;
+    galeria.outerHTML = `<p class="enc__vazio"><strong>Fotos em breve</strong>A Bi está separando fotos de encomendas que ela já fez. Enquanto isso, chame no WhatsApp e peça para ver.</p>`;
     return;
   }
   $('.enc__galeria-dica').innerHTML = '<span class="so-pc">Clique numa foto para ver de perto</span><span class="so-cel">Deslize · toque para ampliar</span>';

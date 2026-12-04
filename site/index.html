@@ -12,27 +12,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=20261203-1328">
-  <link rel="stylesheet" href="css/site.css?v=20261203-1328">
+  <link rel="stylesheet" href="css/tokens.css?v=20261203-2125">
+  <link rel="stylesheet" href="css/site.css?v=20261203-2125">
   <script>
     // Links antigos de sabor (recheados-by-bi.alm.dev.br/#oreo) vão para a página do delivery.
     if (/^#[a-z0-9-]+$/.test(location.hash)) location.replace('delivery/' + location.hash);
   </script>
 </head>
 <body class="entrada-pagina">
+  <!-- lp-anti-ia: ok destaque-palavra (o itálico em Bodoni é a voz da logo; ver lp/DIRECAO.md) -->
   <!-- Entrada: a pessoa escolhe entre delivery e encomenda (pedido da Bi, áudio de 01/12).
        Sem JavaScript de propósito: são só dois links, então nada aqui pode travar. -->
   <main class="entrada">
     <header class="entrada__cab">
       <span class="logo entrada__logo" role="img" aria-label="Recheados by Bi Confeitaria"></span>
-      <p class="entrada__local">Confeitaria · Recife · PE</p>
+      <p class="entrada__local">Confeitaria em Recife</p>
       <h1>O que vai ser <em>hoje</em>?</h1>
     </header>
 
     <nav class="portas" aria-label="Escolha como pedir">
       <a class="porta porta--delivery" href="delivery/">
         <span class="porta__texto">
-          <span class="porta__n">01 · Delivery</span>
+          <span class="porta__n">Delivery</span>
           <span class="porta__titulo">Docinhos <em>prontos</em></span>
           <span class="porta__desc">Copos da felicidade, tortinhas, mousse e pavê. Escolha e peça pelo WhatsApp.</span>
           <span class="porta__ir">Ver os docinhos <span aria-hidden="true">→</span></span>
@@ -41,7 +42,7 @@
       </a>
       <a class="porta porta--encomenda" href="encomendas/">
         <span class="porta__texto">
-          <span class="porta__n">02 · Encomendas</span>
+          <span class="porta__n">Encomendas</span>
           <span class="porta__titulo">Para a sua <em>festa</em></span>
           <span class="porta__desc">Bolos decorados e infantis, doces personalizados, brigadeiros e lembrancinhas.</span>
           <span class="porta__ir">Ver as encomendas <span aria-hidden="true">→</span></span>

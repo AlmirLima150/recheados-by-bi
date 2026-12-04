@@ -1,7 +1,7 @@
 // Monta as páginas do PDF a partir da planilha (../js/catalogo.js, via ../js/sabores.js).
 // Ordem: capa → uma página por destaque → páginas por categoria com o resto → bolos → contato.
-import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo } from '../js/sabores.js?v=20261203-1328';
-import { PECAS } from '../js/ingredientes.js?v=20261203-1328';
+import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo } from '../js/sabores.js?v=20261203-2125';
+import { PECAS } from '../js/ingredientes.js?v=20261203-2125';
 
 const main = document.querySelector('[data-paginas]');
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

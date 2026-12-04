@@ -95,6 +95,7 @@ a { color: inherit; }
 }
 .menu a:hover { background-size: 100% 1px; }
 .topo__acoes { display: flex; align-items: center; justify-content: flex-end; gap: 1.4rem; }
+.topo__acoes .pilula { white-space: nowrap; }
 .topo__sec { font-size: 13px; font-weight: 600; text-decoration: none; }
 .topo__sec:hover { text-decoration: underline; text-underline-offset: .3em; }
 
@@ -377,7 +378,7 @@ a { color: inherit; }
 /* faixa escura de métricas */
 .metricas {
   margin-top: 16px; border-radius: 26px; overflow: hidden;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(2, 1fr);
   background: var(--panel); color: var(--paper);
   box-shadow: 0 40px 80px -46px rgb(59 20 36 / .7);
 }

@@ -1,7 +1,7 @@
 // ?v= nos imports: muda junto com o index.html (python ferramentas/versao.py) para furar o cache
-import { SABORES, CARDAPIO, CONTATO, linkPedido, linkWhats, fotoDoce } from './sabores.js?v=20261203-1328';
-import { pecasDe } from './ingredientes.js?v=20261203-1328';
-import { TIPOS } from './encomendas.js?v=20261203-1328';
+import { SABORES, CARDAPIO, CONTATO, linkPedido, linkWhats, fotoDoce } from './sabores.js?v=20261203-2125';
+import { pecasDe } from './ingredientes.js?v=20261203-2125';
+import { TIPOS } from './encomendas.js?v=20261203-2125';
 
 window.__recheadosOk = true; // avisa a rede de segurança do <head> que o app rodou
 
@@ -63,13 +63,14 @@ SABORES.forEach((s, i) => {
 });
 const doisDigitos = (n) => String(n).padStart(2, '0');
 $('.ficha__total').textContent = doisDigitos(SABORES.length);
-$('.prova__n').textContent = `${SABORES.length} sabores`;
+$('.prova__n').textContent = `${SABORES.length} ${SABORES.length === 1 ? 'docinho' : 'docinhos'}`;
 $$('[data-n-sabores]').forEach((el) => { el.textContent = SABORES.length; });
 $$('[data-n-tipos]').forEach((el) => { el.textContent = TIPOS.length; });
 
 // ---------- links ----------
 const pedidoGeral = CONTATO.ifood || linkWhats('Oi, Bi! Quero fazer um pedido no delivery 🍰');
-$$('[data-pedir-geral]').forEach((a) => { a.href = pedidoGeral; });
+const rotuloPedir = CONTATO.ifood ? 'Pedir no iFood' : 'Pedir pelo WhatsApp';
+$$('[data-pedir-geral]').forEach((a) => { a.href = pedidoGeral; ($('.pilula__txt', a) || a).textContent = rotuloPedir; });
 $$('[data-encomenda]').forEach((a) => { a.href = linkWhats('Oi, Bi! Quero fazer uma encomenda para o dia ___. A ideia é: '); });
 $$('[data-whats]').forEach((a) => { a.href = linkWhats('Oi, Bi! '); });
 
@@ -354,7 +355,7 @@ function preencherFicha(s, i) {
   $('.ficha__desc').textContent = s.descricao;
   const pedir = $('.ficha__pedir');
   pedir.href = linkPedido(s.rotulo);
-  $('.pilula__txt', pedir).textContent = CONTATO.ifood ? 'Pedir no iFood' : 'Pedir no delivery';
+  $('.pilula__txt', pedir).textContent = rotuloPedir;
   copo.alt = s.rotulo;
   const mesmaLinha = SABORES.filter((x) => x.tipo === s.tipo).length;
   $('.card__linha-n').textContent = `${mesmaLinha} ${mesmaLinha === 1 ? 'sabor' : 'sabores'}`;

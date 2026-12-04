@@ -1,7 +1,7 @@
 // Carta tipográfica: o cardápio inteiro como texto corrido, por categoria.
 // Nome em Bodoni, pontilhado até o preço (ou "pedir ↗", enquanto não há preço). Cada linha é um link do WhatsApp.
 // carta.html?fotos = mesma carta, com a foto recortada de cada produto ao lado do nome.
-import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from '../js/sabores.js?v=20261203-1328';
+import { CARDAPIO, CONTATO, porCategoria, linkPedido, linkWhats, linkBolo, fotoDoce, fotoBolo } from '../js/sabores.js?v=20261203-2125';
 
 const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fone = (() => {

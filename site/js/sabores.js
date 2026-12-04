@@ -5,6 +5,8 @@ export const CONTATO = {
   whatsapp: '5581979016142',
   instagram: 'https://www.instagram.com/recheadosbybi/',
   // [PREENCHER: link da loja no iFood]. Enquanto estiver vazio, o botão de delivery abre o WhatsApp.
+  // Ao preencher, os botões passam a dizer "Pedir no iFood" sozinhos, mas revise os textos fixos que
+  // falam do WhatsApp: index.html (porta Delivery), delivery/index.html (nota "Pedido" e FAQ "Como faço o pedido?").
   ifood: '',
 };
 
@@ -20,7 +22,7 @@ export function linkPedido(sabor) {
 // Para mudar sabor, preço, foto ou categoria: edite a planilha e rode
 //   python ferramentas/sincronizar_cardapio.py
 // Ajustes finos por produto (cores, pasta de ingredientes, texto da mensagem) ficam em dados/ajustes.json.
-import { PRODUTOS, ATUALIZADO } from './catalogo.js?v=20261203-1328';
+import { PRODUTOS, ATUALIZADO } from './catalogo.js?v=20261203-2125';
 
 // Fotos com a data da última sincronização no endereço: quando a planilha troca uma foto,
 // o endereço muda e o cache do Cloudflare (4 h) não segura a foto antiga.
